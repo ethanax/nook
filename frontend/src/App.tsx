@@ -1,12 +1,12 @@
 import { Canvas } from '@react-three/fiber'
-import Cube from './components/Cube'
+import Room from './components/Room'
 
 export default function App() {
   return (
-    <Canvas camera={{ position: [3, 2, 4], fov: 40 }} frameloop="demand">
+    <Canvas camera={{ position: [7, 7, 10], fov: 42 }} frameloop="demand">
       <ambientLight intensity={1.2} />
       <directionalLight position={[-2, 5, 3]} intensity={2.5} />
-      <Cube />
+      <Room />
     </Canvas>
   )
 }
