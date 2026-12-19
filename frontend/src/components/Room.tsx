@@ -8,20 +8,20 @@ const thickness = 0.1
   return (
     <group>
       {/* Floor */}
-      <mesh position={[0, -0.05, 0]}>
-        <boxGeometry args={[4, 0.1, 4]} />
+      <mesh position={[0, -thickness / 2, 0]}>
+        <boxGeometry args={[width, thickness, depth]} />
         <meshStandardMaterial color="#C79B70" />
       </mesh>
 
       {/* Back wall */}
-      <mesh position={[0, 1.4, -2.05]}>
-        <boxGeometry args={[4, 2.8, 0.1]} />
+      <mesh position={[0, height / 2, -(depth + thickness) / 2]}>
+        <boxGeometry args={[width, height, thickness]} />
         <meshStandardMaterial color="#E8DCCB" />
       </mesh>
 
       {/* Left wall */}
-      <mesh position={[-2.05, 1.4, 0]}>
-        <boxGeometry args={[0.1, 2.8, 4]} />
+      <mesh position={[-(depth + thickness) / 2, height / 2, 0]}>
+        <boxGeometry args={[thickness, height, width]} />
         <meshStandardMaterial color="#E8DCCB" />
       </mesh>
 
