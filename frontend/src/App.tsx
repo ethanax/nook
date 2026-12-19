@@ -11,7 +11,7 @@ export default function App() {
 
       <BedroomScene />
 
-      <OrbitControls 
+      <OrbitControls
         enablePan={false}
         enableDamping
         dampingFactor={0.08}
@@ -22,8 +22,8 @@ export default function App() {
         maxDistance={16}
         minPolarAngle={MathUtils.degToRad(30)}
         maxPolarAngle={MathUtils.degToRad(75)}
-        minAzimuthAngle={MathUtils.degToRad(-10)}
-        maxAzimuthAngle={MathUtils.degToRad(100)}
+        minAzimuthAngle={-Infinity}
+        maxAzimuthAngle={Infinity}
       />
     </Canvas>
   )

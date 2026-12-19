@@ -1,7 +1,34 @@
 import { ROOM } from '../constants/dimensions'
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import type { Mesh } from 'three'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
+  const backWall = useRef<Mesh>(null)
+  const frontWall = useRef<Mesh>(null)
+  const leftWall = useRef<Mesh>(null)
+  const rightWall = useRef<Mesh>(null)
+
+  useFrame(({ camera }) => {
+    const { x, z } = camera.position
+
+    if (backWall.current) {
+        backWall.current.visible = z >= -depth / 2
+    }
+
+    if (frontWall.current) {
+        frontWall.current.visible = z <= depth / 2
+    }
+
+    if (leftWall.current) {
+        leftWall.current.visible = x >= -width / 2
+    }
+
+    if (rightWall.current) {
+        rightWall.current.visible = x <= width / 2
+    }
+  })
 
   return (
     <group>
@@ -12,13 +39,37 @@ export default function Room() {
       </mesh>
 
       {/* Back wall */}
-      <mesh position={[0, height / 2, -(depth + thickness) / 2]}>
+      <mesh 
+        ref={backWall}
+        position={[0, height / 2, -(depth + thickness) / 2]}
+      >
+        <boxGeometry args={[width, height, thickness]} />
+        <meshStandardMaterial color="#E8D6BF" />
+      </mesh>
+
+      {/* Front wall */}
+      <mesh 
+        ref={frontWall}
+        position={[0, height / 2, (depth + thickness) / 2]}
+      >
         <boxGeometry args={[width, height, thickness]} />
         <meshStandardMaterial color="#E8D6BF" />
       </mesh>
 
       {/* Left wall */}
-      <mesh position={[-(width + thickness) / 2, height / 2, 0]}>
+      <mesh 
+        ref={leftWall}
+        position={[-(width + thickness) / 2, height / 2, 0]}
+      >
+        <boxGeometry args={[thickness, height, depth]} />
+        <meshStandardMaterial color="#E8D6BF" />
+      </mesh>
+
+      {/* Right wall */}
+      <mesh 
+        ref={rightWall}
+        position={[(width + thickness) / 2, height / 2, 0]}
+      >
         <boxGeometry args={[thickness, height, depth]} />
         <meshStandardMaterial color="#E8D6BF" />
       </mesh>
