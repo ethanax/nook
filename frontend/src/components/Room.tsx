@@ -1,12 +1,13 @@
 import { ROOM } from '../constants/dimensions'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import type { Mesh } from 'three'
+import type { Mesh, Group } from 'three'
+import Door from './Door'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
   const backWall = useRef<Mesh>(null)
-  const frontWall = useRef<Mesh>(null)
+  const frontWall = useRef<Group>(null)
   const leftWall = useRef<Mesh>(null)
   const rightWall = useRef<Mesh>(null)
 
@@ -48,13 +49,22 @@ export default function Room() {
       </mesh>
 
       {/* Front wall */}
-      <mesh 
+      <group
         ref={frontWall}
-        position={[0, height / 2, (depth + thickness) / 2]}
-      >
-        <boxGeometry args={[width, height, thickness]} />
-        <meshStandardMaterial color="#E8D6BF" />
-      </mesh>
+        position={[0, 0, depth / 2]}
+        >
+        {/* Wall */}
+        <mesh position={[0, height / 2, thickness / 2]}>
+            <boxGeometry args={[width, height, thickness]} />
+            <meshStandardMaterial color="#E8D6BF" />
+        </mesh>
+
+        {/* Bedroom entrance */}
+        <Door position={[1.55, 0, -0.025]} />
+
+        {/* Closet entrance */}
+        <Door position={[-1.45, 0, -0.025]} />
+      </group>
 
       {/* Left wall */}
       <mesh 
