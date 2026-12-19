@@ -18,7 +18,7 @@ export default function App() {
         rotateSpeed={0.6}
         zoomSpeed={0.8}
         target={[0, 1, 0]}
-        minDistance={4}
+        minDistance={3}
         maxDistance={16}
         minPolarAngle={MathUtils.degToRad(30)}
         maxPolarAngle={MathUtils.degToRad(75)}
