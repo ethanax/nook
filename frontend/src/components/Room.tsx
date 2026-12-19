@@ -1,30 +1,27 @@
-export default function Room() {
+import { ROOM } from '../constants/dimensions'
 
-const width = 4
-const depth = 4
-const height = 2.8
-const thickness = 0.1
+export default function Room() {
+  const { width, depth, height, thickness } = ROOM
 
   return (
     <group>
       {/* Floor */}
       <mesh position={[0, -thickness / 2, 0]}>
         <boxGeometry args={[width, thickness, depth]} />
-        <meshStandardMaterial color="#C79B70" />
+        <meshStandardMaterial color="#D8C5AA" />
       </mesh>
 
       {/* Back wall */}
       <mesh position={[0, height / 2, -(depth + thickness) / 2]}>
         <boxGeometry args={[width, height, thickness]} />
-        <meshStandardMaterial color="#E8DCCB" />
+        <meshStandardMaterial color="#E8D6BF" />
       </mesh>
 
       {/* Left wall */}
       <mesh position={[-(width + thickness) / 2, height / 2, 0]}>
         <boxGeometry args={[thickness, height, depth]} />
-        <meshStandardMaterial color="#E8DCCB" />
+        <meshStandardMaterial color="#E8D6BF" />
       </mesh>
-
     </group>
   )
 }
