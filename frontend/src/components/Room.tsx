@@ -21,7 +21,7 @@ const thickness = 0.1
 
       {/* Left wall */}
       <mesh position={[-(depth + thickness) / 2, height / 2, 0]}>
-        <boxGeometry args={[thickness, height, width]} />
+        <boxGeometry args={[thickness, height, depth]} />
         <meshStandardMaterial color="#E8DCCB" />
       </mesh>
 
