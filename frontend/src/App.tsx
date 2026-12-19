@@ -22,8 +22,8 @@ export default function App() {
         maxDistance={16}
         minPolarAngle={MathUtils.degToRad(30)}
         maxPolarAngle={MathUtils.degToRad(75)}
-        minAzimuthAngle={MathUtils.degToRad(10)}
-        maxAzimuthAngle={MathUtils.degToRad(80)}
+        minAzimuthAngle={MathUtils.degToRad(-10)}
+        maxAzimuthAngle={MathUtils.degToRad(100)}
       />
     </Canvas>
   )
