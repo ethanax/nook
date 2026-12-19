@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { MathUtils } from 'three'
-import Room from './components/Room'
+import BedroomScene from './scenes/BedroomScene'
 
 export default function App() {
   return (
@@ -9,7 +9,7 @@ export default function App() {
       <ambientLight intensity={1.2} />
       <directionalLight position={[-2, 5, 3]} intensity={2.5} />
 
-      <Room />
+      <BedroomScene />
 
       <OrbitControls 
         enablePan={false}

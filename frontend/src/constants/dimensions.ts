@@ -6,3 +6,9 @@ export const ROOM = {
   height: 2.7,
   thickness: 0.1,
 }
+
+export const BED = {
+  width: 1.5,
+  height: 1.7,
+  depth: 2.6,
+}
