@@ -8,6 +8,7 @@ export default function BunkBed() {
     const woodColor = '#C47B3D'
 
     const stairsWidth = 0.5
+    const stepCount = 4
     const bedLength = depth - stairsWidth
 
     const lowerWidth = width
@@ -81,13 +82,22 @@ export default function BunkBed() {
     const blanketThickness = 0.055
     const blanketLength = mattressLength * 0.7
 
-    const railHeight = 0.09
+    const railHeight = 0.14
     const railThickness = 0.045
     const railLength = bedLength - postThickness * 2
 
     const railPositions = [
-        upperFrameHeight + 0.13,
-        height - railHeight / 2,
+        upperFrameHeight + railHeight / 2,
+        height - railHeight / 2 - 0.02,
+    ]
+
+    // Only the lower rails stop at the staircase upright.
+    const landingZ = -lowerWidth / 2 + lowerWidth / stepCount
+    const endRails = [
+        { x: bedCenterX - postOffset, startZ: rearPostZ,
+          levels: [lowerFrameHeight + 0.24, upperFrameHeight - 0.21] },
+        { x: bedCenterX + postOffset, startZ: landingZ,
+          levels: [lowerFrameHeight + 0.24, upperFrameHeight - 0.29] },
     ]
 
     const storageCount = 3
@@ -338,6 +348,68 @@ export default function BunkBed() {
                 </RoundedBox>
             ))}
 
+            {/* Horizontal boards between the end posts and sloping supports */}
+            {endRails.map(({ x, startZ, levels }) => (
+                <group key={x} position={[x, 0, 0]}>
+                    {levels.map((y) => {
+                        const rise = Math.min(y - lowerFrameHeight, supportRise)
+                        const endZ = lowerFrontZ - rise * supportRun / supportRise
+                        return (
+                            <RoundedBox
+                                key={y}
+                                args={[railThickness, railHeight, endZ - startZ]}
+                                position={[0, y, (startZ + endZ) / 2]}
+                                radius={0.008}
+                                smoothness={2}
+                                bevelSegments={2}
+                            >
+                                <meshStandardMaterial color={woodColor} roughness={0.55} />
+                            </RoundedBox>
+                        )
+                    })}
+                </group>
+            ))}
+
+            {/* Stair-side rails span the entire upper bunk to the wall-side post. */}
+            {railPositions.map((y) => (
+                <RoundedBox
+                    key={y}
+                    args={[railThickness, railHeight, upperWidth - 2 * postThickness]}
+                    position={[bedCenterX + postOffset, y, upperCenterZ]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial color={woodColor} roughness={0.55} />
+                </RoundedBox>
+            ))}
+
+            {/* Landing upright below the upper platform */}
+            <RoundedBox
+                args={[postThickness, supportRise - frameThickness, postThickness]}
+                position={[
+                    bedCenterX + postOffset,
+                    (lowerFrameHeight + upperFrameHeight - frameThickness) / 2,
+                    landingZ,
+                ]}
+                radius={0.008}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial color={woodColor} roughness={0.55} />
+            </RoundedBox>
+
+            {/* Full-length wall-side panel */}
+            <RoundedBox
+                args={[railLength, height - upperFrameHeight, railThickness]}
+                position={[bedCenterX, (height + upperFrameHeight) / 2, rearPostZ]}
+                radius={0.008}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial color={woodColor} roughness={0.55} />
+            </RoundedBox>
+
             {/* Upper headboard */}
             <RoundedBox
                 args={[
@@ -369,6 +441,8 @@ export default function BunkBed() {
                 ]}
             >
                 <BedStairs
+                    stepCount={stepCount}
+                    panelHeight={height}
                     width={stairsWidth}
                     height={upperFrameHeight}
                     depth={lowerWidth}
