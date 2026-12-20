@@ -1,6 +1,7 @@
 import { MathUtils } from 'three'
 import Room from '../components/Room'
 import FurnitureBlock from '../components/FurnitureBlock'
+import Desk from '../components/furniture/Desk'
 
 import {
   ROOM,
@@ -36,11 +37,9 @@ export default function BedroomScene() {
         rotation={[0, MathUtils.degToRad(90), 0]}
       >
         {/* Desk */}
-        <FurnitureBlock
-          size={[DESK.width, DESK.height, DESK.depth]}
-          position={[0, DESK.height / 2, DESK.depth / 2]}
-          color="#8B512D"
-        />
+        <group position={[0, 0, DESK.depth / 2]}>
+          <Desk />
+        </group>
 
         {/* Bookshelf */}
         <FurnitureBlock
