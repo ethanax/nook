@@ -26,43 +26,43 @@ export default function Bookshelf() {
         smoothness={2}
         bevelSegments={2}
       >
-            <meshStandardMaterial
-            color="#D5A66D"
-            roughness={0.55}
-            />
+        <meshStandardMaterial
+          color="#D5A66D"
+          roughness={0.55}
+        />
       </RoundedBox>
 
       {/* Side panels */}
       {[-panelOffset, panelOffset].map((x) => (
         <RoundedBox
-            key={x}
-            args={[boardThickness, panelHeight, depth]}
-            position={[x, panelHeight / 2, 0]}
-            radius={0.004}
-            smoothness={2}
-            bevelSegments={2}
+          key={x}
+          args={[boardThickness, panelHeight, depth]}
+          position={[x, panelHeight / 2, 0]}
+          radius={0.004}
+          smoothness={2}
+          bevelSegments={2}
         >
-            <meshStandardMaterial
+          <meshStandardMaterial
             color="#D5A66D"
             roughness={0.55}
-            />
+          />
         </RoundedBox>
       ))}
 
       {/* Horizontal shelves */}
       {shelfPositions.map((y) => (
         <RoundedBox
-            key={y}
-            args={[shelfWidth, boardThickness, depth]}
-            position={[0, y, 0]}
-            radius={0.003}
-            smoothness={2}
-            bevelSegments={2}
+          key={y}
+          args={[shelfWidth, boardThickness, depth]}
+          position={[0, y, 0]}
+          radius={0.003}
+          smoothness={2}
+          bevelSegments={2}
         >
-            <meshStandardMaterial
+          <meshStandardMaterial
             color="#D5A66D"
             roughness={0.55}
-            />
+          />
         </RoundedBox>
       ))}
     </group>
