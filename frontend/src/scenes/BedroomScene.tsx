@@ -1,6 +1,5 @@
 import { MathUtils } from 'three'
 import Room from '../components/Room'
-import FurnitureBlock from '../components/FurnitureBlock'
 import Desk from '../components/furniture/Desk'
 import Bookshelf from '../components/furniture/Bookshelf'
 import BunkBed from '../components/furniture/BunkBed'
@@ -8,6 +7,7 @@ import OfficeChair from '../components/furniture/OfficeChair'
 import LoungeChair from '../components/furniture/LoungeChair'
 import Ottoman from '../components/furniture/Ottoman'
 import DigitalPiano from '../components/furniture/DigitalPiano'
+import FloorMirror from '../components/furniture/FloorMirror'
 
 import {
   ROOM,
@@ -24,6 +24,7 @@ export default function BedroomScene() {
 
   const loungeAngle = MathUtils.degToRad(35)
   const ottomanDistance = 0.95
+  const mirrorAngle = MathUtils.degToRad(7)
 
   return (
     <group>
@@ -109,16 +110,20 @@ export default function BedroomScene() {
         <DigitalPiano />
       </group>
 
-      {/* Mirror */}
+      {/* Floor mirror */}
       <group
-        position={[ROOM.width / 2 - MIRROR.depth / 2 - 0.025, 0, 1.15]}
+        position={[
+          ROOM.width / 2
+          - MIRROR.height * Math.sin(mirrorAngle)
+          - MIRROR.depth / 2,
+          MIRROR.depth / 2 * Math.sin(mirrorAngle),
+          1.15,
+        ]}
         rotation={[0, MathUtils.degToRad(-90), 0]}
       >
-        <FurnitureBlock
-          size={[MIRROR.width, MIRROR.height, MIRROR.depth]}
-          position={[0, MIRROR.height / 2, 0]}
-          color="#29282C"
-        />
+        <group rotation={[-mirrorAngle, 0, 0]}>
+          <FloorMirror />
+        </group>
       </group>
     </group>
   )
