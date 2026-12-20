@@ -4,6 +4,7 @@ import FurnitureBlock from '../components/FurnitureBlock'
 import Desk from '../components/furniture/Desk'
 import Bookshelf from '../components/furniture/Bookshelf'
 import BunkBed from '../components/furniture/BunkBed'
+import OfficeChair from '../components/furniture/OfficeChair'
 
 import {
   ROOM,
@@ -56,15 +57,15 @@ export default function BedroomScene() {
         </group>
 
         {/* Office chair */}
-        <FurnitureBlock
-          size={[OFFICE_CHAIR.width, OFFICE_CHAIR.height, OFFICE_CHAIR.depth]}
+        <group
           position={[
             0,
-            OFFICE_CHAIR.height / 2,
+            0,
             DESK.depth + OFFICE_CHAIR.depth / 2 + 0.1,
           ]}
-          color="#A4AD83"
-        />
+        >
+          <OfficeChair />
+        </group>
       </group>
 
       {/* Lounge area */}

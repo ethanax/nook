@@ -26,19 +26,19 @@ export default function Desk() {
 
   const drawers = [
     {
-        id: 'bottom',
-        height: largeDrawerHeight,
-        y: drawerGap + largeDrawerHeight / 2,
+      id: 'bottom',
+      height: largeDrawerHeight,
+      y: drawerGap + largeDrawerHeight / 2,
     },
     {
-        id: 'middle',
-        height: smallDrawerHeight,
-        y: drawerGap * 2 + largeDrawerHeight + smallDrawerHeight / 2,
+      id: 'middle',
+      height: smallDrawerHeight,
+      y: drawerGap * 2 + largeDrawerHeight + smallDrawerHeight / 2,
     },
     {
-        id: 'top',
-        height: smallDrawerHeight,
-        y: cabinetHeight - drawerGap - smallDrawerHeight / 2,
+      id: 'top',
+      height: smallDrawerHeight,
+      y: cabinetHeight - drawerGap - smallDrawerHeight / 2,
     },
   ]
 
@@ -62,31 +62,31 @@ export default function Desk() {
       {/* Cabinets */}
       {cabinets.map((cabinet) => (
         <group key={cabinet.id} position={[cabinet.x, 0, 0]}>
-            {/* Cabinet body */}
-            <RoundedBox
-              args={[cabinetWidth, cabinetHeight, cabinetDepth]}
-              position={[0, cabinetHeight / 2, 0]}
-              radius={0.008}
-              smoothness={2}
-              bevelSegments={2}
-            >
-              <meshStandardMaterial
-                color="#8B512D"
-                roughness={0.6}
-                metalness={0}
-              />
-            </RoundedBox>
-
-            {/* Drawer fronts */}
-            {drawers.map((drawer) => (
-            <Drawer
-                key={drawer.id}
-                width={drawerWidth}
-                height={drawer.height}
-                position={[0, drawer.y, cabinetDepth / 2]}
-                hasLock={drawer.id === 'top'}
+          {/* Cabinet body */}
+          <RoundedBox
+            args={[cabinetWidth, cabinetHeight, cabinetDepth]}
+            position={[0, cabinetHeight / 2, 0]}
+            radius={0.008}
+            smoothness={2}
+            bevelSegments={2}
+          >
+            <meshStandardMaterial
+              color="#8B512D"
+              roughness={0.6}
+              metalness={0}
             />
-            ))}
+          </RoundedBox>
+
+          {/* Drawer fronts */}
+          {drawers.map((drawer) => (
+            <Drawer
+              key={drawer.id}
+              width={drawerWidth}
+              height={drawer.height}
+              position={[0, drawer.y, cabinetDepth / 2]}
+              hasLock={drawer.id === 'top'}
+            />
+          ))}
         </group>
       ))}
     </group>
