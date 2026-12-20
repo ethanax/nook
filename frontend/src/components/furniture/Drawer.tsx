@@ -1,3 +1,5 @@
+import { RoundedBox } from '@react-three/drei'
+
 interface DrawerProps {
   width: number
   height: number
@@ -21,16 +23,34 @@ export default function Drawer({
   return (
     <group position={position}>
       {/* Drawer front */}
-      <mesh position={[0, 0, thickness / 2]}>
-        <boxGeometry args={[width, height, thickness]} />
-        <meshStandardMaterial color="#A96539" />
-      </mesh>
+      <RoundedBox
+        args={[width, height, thickness]}
+        position={[0, 0, thickness / 2]}
+        radius={0.005}
+        smoothness={2}
+        bevelSegments={2}
+      >
+        <meshStandardMaterial
+          color="#A96539"
+          roughness={0.55}
+          metalness={0}
+        />
+      </RoundedBox>
 
       {/* Wooden handle */}
-      <mesh position={[0, 0, thickness + handleDepth / 2]}>
-        <boxGeometry args={[handleWidth, handleHeight, handleDepth]} />
-        <meshStandardMaterial color="#C1844E" />
-      </mesh>
+      <RoundedBox
+        args={[handleWidth, handleHeight, handleDepth]}
+        position={[0, 0, thickness + handleDepth / 2]}
+        radius={0.008}
+        smoothness={3}
+        bevelSegments={3}
+      >
+        <meshStandardMaterial
+          color="#C1844E"
+          roughness={0.45}
+          metalness={0}
+        />
+      </RoundedBox>
 
       {/* Brass lock */}
       {hasLock && (

@@ -1,5 +1,6 @@
 import { DESK } from '../../constants/dimensions'
 import Drawer from './Drawer'
+import { RoundedBox } from '@react-three/drei'
 
 export default function Desk() {
   const { width, height, depth } = DESK
@@ -44,21 +45,37 @@ export default function Desk() {
   return (
     <group>
       {/* Tabletop */}
-      <mesh position={[0, height - tabletopThickness / 2, 0]}>
-        <boxGeometry args={[width, tabletopThickness, depth]} />
-        <meshStandardMaterial color="#A56338" />
-      </mesh>
+      <RoundedBox
+        args={[width, tabletopThickness, depth]}
+        position={[0, height - tabletopThickness / 2, 0]}
+        radius={0.015}
+        smoothness={3}
+        bevelSegments={3}
+      >
+        <meshStandardMaterial
+          color="#A56338"
+          roughness={0.45}
+          metalness={0}
+        />
+      </RoundedBox>
 
       {/* Cabinets */}
       {cabinets.map((cabinet) => (
         <group key={cabinet.id} position={[cabinet.x, 0, 0]}>
             {/* Cabinet body */}
-            <mesh position={[0, cabinetHeight / 2, 0]}>
-            <boxGeometry
-                args={[cabinetWidth, cabinetHeight, cabinetDepth]}
-            />
-            <meshStandardMaterial color="#8B512D" />
-            </mesh>
+            <RoundedBox
+              args={[cabinetWidth, cabinetHeight, cabinetDepth]}
+              position={[0, cabinetHeight / 2, 0]}
+              radius={0.008}
+              smoothness={2}
+              bevelSegments={2}
+            >
+              <meshStandardMaterial
+                color="#8B512D"
+                roughness={0.6}
+                metalness={0}
+              />
+            </RoundedBox>
 
             {/* Drawer fronts */}
             {drawers.map((drawer) => (
