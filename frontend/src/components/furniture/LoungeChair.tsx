@@ -204,6 +204,9 @@ export default function LoungeChair() {
                     </RoundedBox>
                 </group>
             ))}
+
         </group>
+
+
     )
 }
