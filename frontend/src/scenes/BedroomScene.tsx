@@ -2,6 +2,7 @@ import { MathUtils } from 'three'
 import Room from '../components/Room'
 import FurnitureBlock from '../components/FurnitureBlock'
 import Desk from '../components/furniture/Desk'
+import Bookshelf from '../components/furniture/Bookshelf'
 
 import {
   ROOM,
@@ -42,15 +43,15 @@ export default function BedroomScene() {
         </group>
 
         {/* Bookshelf */}
-        <FurnitureBlock
-          size={[BOOKSHELF.width, BOOKSHELF.height, BOOKSHELF.depth]}
+        <group
           position={[
             DESK.width / 2 + BOOKSHELF.width / 2 + 0.05,
-            BOOKSHELF.height / 2,
+            0,
             BOOKSHELF.depth / 2,
           ]}
-          color="#D5A66D"
-        />
+        >
+          <Bookshelf />
+        </group>
 
         {/* Office chair */}
         <FurnitureBlock
