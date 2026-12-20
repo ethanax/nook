@@ -27,7 +27,7 @@ export default function Desk() {
         <meshStandardMaterial color="#8B512D" />
       </mesh>
 
-      {/* Left cabinet */}
+      {/* Right cabinet */}
       <mesh position={[cabinetOffset, cabinetHeight / 2, 0]}>
         <boxGeometry
             args={[cabinetWidth, cabinetHeight, cabinetDepth]}
