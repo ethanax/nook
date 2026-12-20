@@ -1,0 +1,346 @@
+import { RoundedBox } from '@react-three/drei'
+import { BED } from '../../constants/dimensions'
+
+export default function BunkBed() {
+    const { width, height, depth } = BED
+
+    const woodColor = '#C47B3D'
+
+    const stairsWidth = 0.5
+    const bedLength = depth - stairsWidth
+
+    const lowerWidth = width
+    const upperWidth = width - 0.44
+
+    const frameThickness = 0.1
+    const postThickness = 0.08
+
+    const lowerFrameHeight = 0.28
+    const upperFrameHeight = height - 0.42
+
+    const bedCenterX = -stairsWidth / 2
+    const upperCenterZ = -(lowerWidth - upperWidth) / 2
+
+    const postOffset = bedLength / 2 - postThickness / 2
+
+    const postPositions = [
+        bedCenterX - postOffset,
+        bedCenterX + postOffset,
+    ]
+
+    const rearPostZ = -lowerWidth / 2 + postThickness / 2
+    const lowerFrontZ = lowerWidth / 2 - postThickness / 2
+
+    const upperFrontZ = upperCenterZ + upperWidth / 2 - postThickness / 2
+
+    const supportRise = upperFrameHeight - lowerFrameHeight
+    const supportRun = lowerFrontZ - upperFrontZ
+
+    const angledSupportLength = Math.hypot(
+        supportRise,
+        supportRun
+    )
+
+    const supportAngle = Math.atan2(
+        supportRun,
+        supportRise
+    )
+
+    const mattressThickness = 0.16
+    const mattressLength = bedLength - postThickness * 2 - 0.02
+
+    const lowerMattressWidth = lowerWidth - 0.12
+    const upperMattressWidth = upperWidth - 0.12
+
+    const mattressColor = '#F1E8D5'
+    const pillowColor = '#FAF5EB'
+
+    const pillowLength = 0.38
+    const pillowHeight = 0.12
+    const pillowWidth = 0.65
+
+    const pillowX =
+        bedCenterX - mattressLength / 2 + pillowLength / 2 + 0.04
+
+    const mattresses = [
+        {
+            id: 'lower',
+            width: lowerMattressWidth,
+            frameHeight: lowerFrameHeight,
+            z: 0,
+        },
+        {
+            id: 'upper',
+            width: upperMattressWidth,
+            frameHeight: upperFrameHeight,
+            z: upperCenterZ,
+        },
+    ]
+
+    const blanketThickness = 0.055
+    const blanketLength = mattressLength * 0.7
+
+    const railHeight = 0.09
+    const railThickness = 0.045
+    const railLength = bedLength - postThickness * 2
+
+    const railPositions = [
+        upperFrameHeight + 0.13,
+        height - railHeight / 2,
+    ]
+
+    return (
+        <group>
+            {/* Lower wooden platform */}
+            <RoundedBox
+                args={[bedLength, frameThickness, lowerWidth]}
+                position={[
+                    bedCenterX,
+                    lowerFrameHeight - frameThickness / 2,
+                    0,
+                ]}
+                radius={0.012}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial
+                    color={woodColor}
+                    roughness={0.55}
+                />
+            </RoundedBox>
+
+            {/* Upper wooden platform */}
+            <RoundedBox
+                args={[bedLength, frameThickness, upperWidth]}
+                position={[
+                    bedCenterX,
+                    upperFrameHeight - frameThickness / 2,
+                    upperCenterZ,
+                ]}
+                radius={0.012}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial
+                    color={woodColor}
+                    roughness={0.55}
+                />
+            </RoundedBox>
+
+            {/* Rear support posts */}
+            {postPositions.map((x) => (
+                <RoundedBox
+                    key={x}
+                    args={[postThickness, height, postThickness]}
+                    position={[x, height / 2, rearPostZ]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial
+                        color={woodColor}
+                        roughness={0.55}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Lower front posts */}
+            {postPositions.map((x) => (
+                <RoundedBox
+                    key={x}
+                    args={[
+                        postThickness,
+                        lowerFrameHeight,
+                        postThickness,
+                    ]}
+                    position={[
+                        x,
+                        lowerFrameHeight / 2,
+                        lowerFrontZ,
+                    ]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial
+                        color={woodColor}
+                        roughness={0.55}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Angled front supports */}
+            {postPositions.map((x) => (
+                <RoundedBox
+                    key={x}
+                    args={[
+                        postThickness,
+                        angledSupportLength,
+                        postThickness,
+                    ]}
+                    position={[
+                        x,
+                        (lowerFrameHeight + upperFrameHeight) / 2,
+                        (lowerFrontZ + upperFrontZ) / 2,
+                    ]}
+                    rotation={[-supportAngle, 0, 0]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial
+                        color={woodColor}
+                        roughness={0.55}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Upper front posts */}
+            {postPositions.map((x) => (
+                <RoundedBox
+                    key={x}
+                    args={[
+                        postThickness,
+                        height - upperFrameHeight,
+                        postThickness,
+                    ]}
+                    position={[
+                        x,
+                        (height + upperFrameHeight) / 2,
+                        upperFrontZ,
+                    ]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial
+                        color={woodColor}
+                        roughness={0.55}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Mattresses */}
+            {mattresses.map((mattress) => (
+                <RoundedBox
+                    key={mattress.id}
+                    args={[
+                        mattressLength,
+                        mattressThickness,
+                        mattress.width,
+                    ]}
+                    position={[
+                        bedCenterX,
+                        mattress.frameHeight + mattressThickness / 2,
+                        mattress.z,
+                    ]}
+                    radius={0.045}
+                    smoothness={4}
+                    bevelSegments={4}
+                >
+                    <meshStandardMaterial
+                        color={mattressColor}
+                        roughness={0.95}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Pillows */}
+            {mattresses.map((mattress) => (
+                <RoundedBox
+                    key={mattress.id}
+                    args={[
+                        pillowLength,
+                        pillowHeight,
+                        pillowWidth,
+                    ]}
+                    position={[
+                        pillowX,
+                        mattress.frameHeight +
+                        mattressThickness +
+                        pillowHeight / 2,
+                        mattress.z,
+                    ]}
+                    radius={0.055}
+                    smoothness={5}
+                    bevelSegments={4}
+                >
+                    <meshStandardMaterial
+                        color={pillowColor}
+                        roughness={1}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Blankets */}
+            {mattresses.map((mattress) => (
+                <RoundedBox
+                    key={mattress.id}
+                    args={[
+                        blanketLength,
+                        blanketThickness,
+                        mattress.width + 0.02,
+                    ]}
+                    position={[
+                        bedCenterX + (mattressLength - blanketLength) / 2,
+                        mattress.frameHeight +
+                        mattressThickness +
+                        blanketThickness / 2,
+                        mattress.z,
+                    ]}
+                    radius={0.025}
+                    smoothness={4}
+                    bevelSegments={3}
+                >
+                    <meshStandardMaterial
+                        color={
+                            mattress.id === 'lower'
+                                ? '#D4C6AE'
+                                : '#A8B39A'
+                        }
+                        roughness={1}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Upper front guardrails */}
+            {railPositions.map((y) => (
+                <RoundedBox
+                    key={y}
+                    args={[railLength, railHeight, railThickness]}
+                    position={[bedCenterX, y, upperFrontZ]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial
+                        color={woodColor}
+                        roughness={0.55}
+                    />
+                </RoundedBox>
+            ))}
+
+            {/* Upper headboard */}
+            <RoundedBox
+                args={[
+                    postThickness,
+                    height - upperFrameHeight,
+                    upperWidth - postThickness * 2,
+                ]}
+                position={[
+                    bedCenterX - postOffset,
+                    (height + upperFrameHeight) / 2,
+                    upperCenterZ,
+                ]}
+                radius={0.008}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial
+                    color={woodColor}
+                    roughness={0.55}
+                />
+            </RoundedBox>
+        </group>
+    )
+}

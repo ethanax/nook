@@ -3,6 +3,7 @@ import Room from '../components/Room'
 import FurnitureBlock from '../components/FurnitureBlock'
 import Desk from '../components/furniture/Desk'
 import Bookshelf from '../components/furniture/Bookshelf'
+import BunkBed from '../components/furniture/BunkBed'
 
 import {
   ROOM,
@@ -22,15 +23,16 @@ export default function BedroomScene() {
       <Room />
 
       {/* Bunk bed */}
-      <FurnitureBlock
-        size={[BED.width, BED.height, BED.depth]}
+      <group
         position={[
           ROOM.width / 2 - BED.width / 2,
-          BED.height / 2,
+          0,
           -ROOM.depth / 2 + BED.depth / 2 + 0.2,
         ]}
-        color="#C47B3D"
-      />
+        rotation={[0, MathUtils.degToRad(-90), 0]}
+      >
+        <BunkBed />
+      </group>
 
       {/* Workspace */}
       <group
