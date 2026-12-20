@@ -19,9 +19,11 @@ export default function WindowFrame({
             <mesh position={[0, height / 2, 0.006]}>
                 <boxGeometry args={[width, height, 0.01]} />
                 <meshStandardMaterial
-                    color="#B8CED8"
+                    color="#C5DFED"
+                    emissive="#B5D8F0"
+                    emissiveIntensity={0.3}
                     roughness={0.2}
-                    metalness={0.1}
+                    metalness={0.05}
                 />
             </mesh>
 

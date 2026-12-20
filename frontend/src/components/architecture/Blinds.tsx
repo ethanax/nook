@@ -8,7 +8,7 @@ export default function Blinds({
   height,
 }: BlindsProps) {
   const slatCount = 40
-  const coverage = 0.94
+  const coverage = 0.8
   const coveredHeight = height * coverage
   const slatHeight = coveredHeight / slatCount
 
