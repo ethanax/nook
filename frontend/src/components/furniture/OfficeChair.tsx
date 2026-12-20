@@ -11,12 +11,16 @@ export default function OfficeChair() {
     const seatThickness = 0.09
     const seatHeight = 0.48
 
+    const plateWidth = seatWidth * 0.55
+    const plateDepth = seatDepth * 0.55
+    const plateThickness = 0.025
+
     const backrestWidth = seatWidth - 0.04
     const backrestHeight = height - seatHeight
     const backrestThickness = 0.08
 
     const baseHeight = 0.1
-    const supportHeight = seatHeight - seatThickness - baseHeight
+    const supportHeight = seatHeight - seatThickness - plateThickness - baseHeight
 
     const lowerCylinderHeight = supportHeight * 0.6
     const lowerCylinderRadius = 0.035
@@ -32,6 +36,8 @@ export default function OfficeChair() {
     const hubRadius = 0.05
     const hubHeight = 0.04
     const baseCenterY = baseHeight - hubHeight / 2
+
+    const casterHeight = baseCenterY - legThickness / 2
 
     const legAngles = Array.from(
         { length: legCount },
@@ -51,6 +57,25 @@ export default function OfficeChair() {
                 <meshStandardMaterial
                     color="#A4AD83"
                     roughness={0.9}
+                />
+            </RoundedBox>
+
+            {/* Seat mounting plate */}
+            <RoundedBox
+                args={[plateWidth, plateThickness, plateDepth]}
+                position={[
+                    0,
+                    seatHeight - seatThickness - plateThickness / 2,
+                    0,
+                ]}
+                radius={0.008}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial
+                    color="#555558"
+                    metalness={0.4}
+                    roughness={0.6}
                 />
             </RoundedBox>
 
@@ -147,7 +172,7 @@ export default function OfficeChair() {
 
                     {/* Caster wheel */}
                     <group position={[0, 0, legLength - 0.02]}>
-                        <CasterWheel />
+                        <CasterWheel height={casterHeight} />
                     </group>
                 </group>
             ))}

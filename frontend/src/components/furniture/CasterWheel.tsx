@@ -1,10 +1,14 @@
-export default function CasterWheel() {
+type CasterWheelProps = {
+    height: number
+}
+
+export default function CasterWheel({ height }: CasterWheelProps) {
     const wheelRadius = 0.025
     const wheelWidth = 0.012
     const wheelGap = 0.012
     const wheelOffset = (wheelWidth + wheelGap) / 2
 
-    const bracketHeight = 0.035
+    const bracketHeight = height - wheelRadius
     const bracketWidth = 0.012
     const bracketDepth = 0.018
 
