@@ -4,6 +4,8 @@ import FurnitureBlock from '../components/FurnitureBlock'
 import Desk from '../components/furniture/Desk'
 import Bookshelf from '../components/furniture/Bookshelf'
 import OfficeChair from '../components/furniture/OfficeChair'
+import LoungeChair from '../components/furniture/LoungeChair'
+import Ottoman from '../components/furniture/Ottoman'
 
 import {
   ROOM,
@@ -18,6 +20,10 @@ import {
 } from '../constants/dimensions'
 
 export default function BedroomScene() {
+
+  const loungeAngle = MathUtils.degToRad(35)
+  const ottomanDistance = 0.95
+
   return (
     <group>
       <Room />
@@ -69,24 +75,24 @@ export default function BedroomScene() {
       {/* Lounge area */}
       <group
         position={[
-          -ROOM.width / 2 + BOOKSHELF.depth + 0.05 + LOUNGE_CHAIR.width / 2,
+          -ROOM.width / 2 +
+          BOOKSHELF.depth +
+          0.05 +
+          LOUNGE_CHAIR.width / 2,
           0,
-          -ROOM.depth / 2 + LOUNGE_CHAIR.depth / 2 + 0.17,
+          -ROOM.depth / 2 +
+          LOUNGE_CHAIR.depth / 2 +
+          0.17,
         ]}
+        rotation={[0, loungeAngle, 0]}
       >
-        {/* Lounge chair */}
-        <FurnitureBlock
-          size={[LOUNGE_CHAIR.width, LOUNGE_CHAIR.height, LOUNGE_CHAIR.depth]}
-          position={[0, LOUNGE_CHAIR.height / 2, 0]}
-          color="#743737"
-        />
+        {/* Recliner */}
+        <LoungeChair />
 
         {/* Ottoman */}
-        <FurnitureBlock
-          size={[OTTOMAN.width, OTTOMAN.height, OTTOMAN.depth]}
-          position={[0.77, OTTOMAN.height / 2, 0.73]}
-          color="#743737"
-        />
+        <group position={[0, 0, ottomanDistance]}>
+          <Ottoman />
+        </group>
       </group>
 
       {/* Keyboard */}
