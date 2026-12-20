@@ -1,33 +1,38 @@
-import { ROOM } from '../constants/dimensions'
+import {
+  ROOM,
+  DESK_WINDOW,
+  BACK_WINDOW,
+} from '../constants/dimensions'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Mesh, Group } from 'three'
 import Door from './Door'
+import WindowFrame from './architecture/WindowFrame'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
-  const backWall = useRef<Mesh>(null)
+  const backWall = useRef<Group>(null)
   const frontWall = useRef<Group>(null)
-  const leftWall = useRef<Mesh>(null)
+  const leftWall = useRef<Group>(null)
   const rightWall = useRef<Mesh>(null)
 
   useFrame(({ camera }) => {
     const { x, z } = camera.position
 
     if (backWall.current) {
-        backWall.current.visible = z >= -depth / 2
+      backWall.current.visible = z >= -depth / 2
     }
 
     if (frontWall.current) {
-        frontWall.current.visible = z <= depth / 2
+      frontWall.current.visible = z <= depth / 2
     }
 
     if (leftWall.current) {
-        leftWall.current.visible = x >= -width / 2
+      leftWall.current.visible = x >= -width / 2
     }
 
     if (rightWall.current) {
-        rightWall.current.visible = x <= width / 2
+      rightWall.current.visible = x <= width / 2
     }
   })
 
@@ -40,23 +45,35 @@ export default function Room() {
       </mesh>
 
       {/* Back wall */}
-      <mesh 
+      <group
         ref={backWall}
-        position={[0, height / 2, -(depth + thickness) / 2]}
+        position={[0, 0, -depth / 2]}
       >
-        <boxGeometry args={[width, height, thickness]} />
-        <meshStandardMaterial color="#E8D6BF" />
-      </mesh>
+        <mesh position={[0, height / 2, -thickness / 2]}>
+          <boxGeometry args={[width, height, thickness]} />
+          <meshStandardMaterial color="#E8D6BF" />
+        </mesh>
+
+        {/* Back window */}
+        <group
+          position={[BACK_WINDOW.offset, BACK_WINDOW.bottom, 0]}
+        >
+          <WindowFrame
+            width={BACK_WINDOW.width}
+            height={BACK_WINDOW.height}
+          />
+        </group>
+      </group>
 
       {/* Front wall */}
       <group
         ref={frontWall}
         position={[0, 0, depth / 2]}
-        >
+      >
         {/* Wall */}
         <mesh position={[0, height / 2, thickness / 2]}>
-            <boxGeometry args={[width, height, thickness]} />
-            <meshStandardMaterial color="#E8D6BF" />
+          <boxGeometry args={[width, height, thickness]} />
+          <meshStandardMaterial color="#E8D6BF" />
         </mesh>
 
         {/* Bedroom entrance */}
@@ -67,16 +84,29 @@ export default function Room() {
       </group>
 
       {/* Left wall */}
-      <mesh 
+      <group
         ref={leftWall}
-        position={[-(width + thickness) / 2, height / 2, 0]}
+        position={[-width / 2, 0, 0]}
       >
-        <boxGeometry args={[thickness, height, depth]} />
-        <meshStandardMaterial color="#E8D6BF" />
-      </mesh>
+        <mesh position={[-thickness / 2, height / 2, 0]}>
+          <boxGeometry args={[thickness, height, depth]} />
+          <meshStandardMaterial color="#E8D6BF" />
+        </mesh>
+
+        {/* Desk window */}
+        <group
+          position={[0, DESK_WINDOW.bottom, DESK_WINDOW.offset]}
+          rotation={[0, Math.PI / 2, 0]}
+        >
+          <WindowFrame
+            width={DESK_WINDOW.width}
+            height={DESK_WINDOW.height}
+          />
+        </group>
+      </group>
 
       {/* Right wall */}
-      <mesh 
+      <mesh
         ref={rightWall}
         position={[(width + thickness) / 2, height / 2, 0]}
       >

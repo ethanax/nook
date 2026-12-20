@@ -54,3 +54,24 @@ export const MIRROR = {
   height: 1.55,
   depth: 0.05,
 }
+
+export const DESK_WINDOW = {
+  width: 1.05,
+  height: 1.4,
+  bottom: 0.82,
+  offset: 1.05,
+}
+
+export const BACK_WINDOW = {
+  width: 2.35,
+  height: 1.65,
+  bottom: 0.65,
+  offset: 0.15,
+}
+
+export const CURTAINS = {
+  width: 2.7,
+  height: 2.43,
+  rodHeight: 2.5,
+  rodLength: 2.95,
+}
