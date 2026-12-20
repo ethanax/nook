@@ -8,6 +8,8 @@ import { useFrame } from '@react-three/fiber'
 import type { Mesh, Group } from 'three'
 import Door from './Door'
 import WindowFrame from './architecture/WindowFrame'
+import Blinds from './architecture/Blinds'
+import Curtains from './architecture/Curtains'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
@@ -63,6 +65,11 @@ export default function Room() {
             height={BACK_WINDOW.height}
           />
         </group>
+
+        {/* Curtains */}
+        <group position={[BACK_WINDOW.offset, 0, 0]}>
+          <Curtains />
+        </group>
       </group>
 
       {/* Front wall */}
@@ -99,6 +106,11 @@ export default function Room() {
           rotation={[0, Math.PI / 2, 0]}
         >
           <WindowFrame
+            width={DESK_WINDOW.width}
+            height={DESK_WINDOW.height}
+          />
+
+          <Blinds
             width={DESK_WINDOW.width}
             height={DESK_WINDOW.height}
           />
