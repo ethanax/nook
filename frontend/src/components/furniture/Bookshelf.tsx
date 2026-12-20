@@ -1,4 +1,5 @@
 import { BOOKSHELF } from '../../constants/dimensions'
+import { RoundedBox } from '@react-three/drei'
 
 export default function Bookshelf() {
   const { width, height, depth } = BOOKSHELF
@@ -17,26 +18,52 @@ export default function Bookshelf() {
 
   return (
     <group>
-      {/* Top board */}
-      <mesh position={[0, height - boardThickness / 2, 0]}>
-        <boxGeometry args={[width, boardThickness, depth]} />
-        <meshStandardMaterial color="#D5A66D" />
-      </mesh>
+      {/* Top panel */}
+      <RoundedBox
+        args={[width, boardThickness, depth]}
+        position={[0, height - boardThickness / 2, 0]}
+        radius={0.005}
+        smoothness={2}
+        bevelSegments={2}
+      >
+            <meshStandardMaterial
+            color="#D5A66D"
+            roughness={0.55}
+            />
+      </RoundedBox>
 
       {/* Side panels */}
       {[-panelOffset, panelOffset].map((x) => (
-        <mesh key={x} position={[x, panelHeight / 2, 0]}>
-            <boxGeometry args={[boardThickness, panelHeight, depth]} />
-            <meshStandardMaterial color="#D5A66D" />
-        </mesh>
+        <RoundedBox
+            key={x}
+            args={[boardThickness, panelHeight, depth]}
+            position={[x, panelHeight / 2, 0]}
+            radius={0.004}
+            smoothness={2}
+            bevelSegments={2}
+        >
+            <meshStandardMaterial
+            color="#D5A66D"
+            roughness={0.55}
+            />
+        </RoundedBox>
       ))}
 
       {/* Horizontal shelves */}
       {shelfPositions.map((y) => (
-        <mesh key={y} position={[0, y, 0]}>
-            <boxGeometry args={[shelfWidth, boardThickness, depth]} />
-            <meshStandardMaterial color="#D5A66D" />
-        </mesh>
+        <RoundedBox
+            key={y}
+            args={[shelfWidth, boardThickness, depth]}
+            position={[0, y, 0]}
+            radius={0.003}
+            smoothness={2}
+            bevelSegments={2}
+        >
+            <meshStandardMaterial
+            color="#D5A66D"
+            roughness={0.55}
+            />
+        </RoundedBox>
       ))}
     </group>
   )
