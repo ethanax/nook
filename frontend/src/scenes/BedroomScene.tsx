@@ -7,6 +7,7 @@ import BunkBed from '../components/furniture/BunkBed'
 import OfficeChair from '../components/furniture/OfficeChair'
 import LoungeChair from '../components/furniture/LoungeChair'
 import Ottoman from '../components/furniture/Ottoman'
+import DigitalPiano from '../components/furniture/DigitalPiano'
 
 import {
   ROOM,
@@ -96,16 +97,16 @@ export default function BedroomScene() {
         </group>
       </group>
 
-      {/* Keyboard */}
+      {/* Digital piano */}
       <group
-        position={[0.35, 0, ROOM.depth / 2 - KEYBOARD.depth / 2]}
+        position={[
+          0.35,
+          0,
+          ROOM.depth / 2 - KEYBOARD.depth / 2,
+        ]}
         rotation={[0, MathUtils.degToRad(180), 0]}
       >
-        <FurnitureBlock
-          size={[KEYBOARD.width, KEYBOARD.height, KEYBOARD.depth]}
-          position={[0, KEYBOARD.height / 2, 0]}
-          color="#BFC1C3"
-        />
+        <DigitalPiano />
       </group>
 
       {/* Mirror */}
