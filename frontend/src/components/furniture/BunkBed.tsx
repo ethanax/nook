@@ -1,5 +1,6 @@
 import { RoundedBox } from '@react-three/drei'
 import { BED } from '../../constants/dimensions'
+import BedStairs from './BedStairs'
 
 export default function BunkBed() {
     const { width, height, depth } = BED
@@ -88,6 +89,23 @@ export default function BunkBed() {
         upperFrameHeight + 0.13,
         height - railHeight / 2,
     ]
+
+    const storageCount = 3
+    const storageHeight = lowerFrameHeight - frameThickness
+    const storageLength = bedLength - postThickness * 2
+    const storageGap = 0.012
+
+    const storageDrawerWidth = (storageLength - storageGap * (storageCount + 1)) / storageCount
+
+    const storagePositions = Array.from(
+        { length: storageCount },
+        (_, index) =>
+            bedCenterX -
+            storageLength / 2 +
+            storageGap +
+            storageDrawerWidth / 2 +
+            index * (storageDrawerWidth + storageGap)
+    )
 
     return (
         <group>
@@ -341,6 +359,87 @@ export default function BunkBed() {
                     roughness={0.55}
                 />
             </RoundedBox>
+
+            {/* Built-in staircase */}
+            <group
+                position={[
+                    depth / 2 - stairsWidth / 2,
+                    0,
+                    0,
+                ]}
+            >
+                <BedStairs
+                    width={stairsWidth}
+                    height={upperFrameHeight}
+                    depth={lowerWidth}
+                    woodColor={woodColor}
+                />
+            </group>
+
+            {/* Under-bed storage body */}
+            <RoundedBox
+                args={[
+                    storageLength,
+                    storageHeight,
+                    lowerWidth - 0.06,
+                ]}
+                position={[
+                    bedCenterX,
+                    storageHeight / 2,
+                    -0.03,
+                ]}
+                radius={0.006}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial
+                    color="#A95F2C"
+                    roughness={0.6}
+                />
+            </RoundedBox>
+
+            {/* Under-bed drawers */}
+            {storagePositions.map((x) => (
+                <group
+                    key={x}
+                    position={[
+                        x,
+                        storageHeight / 2,
+                        lowerWidth / 2 - 0.06,
+                    ]}
+                >
+                    <RoundedBox
+                        args={[
+                            storageDrawerWidth,
+                            storageHeight - 0.02,
+                            0.025,
+                        ]}
+                        position={[0, 0, 0.0125]}
+                        radius={0.006}
+                        smoothness={2}
+                        bevelSegments={2}
+                    >
+                        <meshStandardMaterial
+                            color={woodColor}
+                            roughness={0.55}
+                        />
+                    </RoundedBox>
+
+                    {/* Drawer handle detail */}
+                    <RoundedBox
+                        args={[0.16, 0.035, 0.006]}
+                        position={[0, 0.02, 0.028]}
+                        radius={0.003}
+                        smoothness={2}
+                        bevelSegments={2}
+                    >
+                        <meshStandardMaterial
+                            color="#75401F"
+                            roughness={0.8}
+                        />
+                    </RoundedBox>
+                </group>
+            ))}
         </group>
     )
 }
