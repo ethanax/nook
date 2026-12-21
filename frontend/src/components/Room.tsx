@@ -10,6 +10,7 @@ import Door from './Door'
 import WindowFrame from './architecture/WindowFrame'
 import Blinds from './architecture/Blinds'
 import Curtains from './architecture/Curtains'
+import MainWindowDetails from './architecture/MainWindowDetails'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
@@ -64,6 +65,8 @@ export default function Room() {
             width={BACK_WINDOW.width}
             height={BACK_WINDOW.height}
           />
+
+          <MainWindowDetails />
         </group>
 
         {/* Curtains */}

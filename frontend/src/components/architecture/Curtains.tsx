@@ -48,7 +48,7 @@ function CurtainPanel({ width }: { width: number }) {
 export default function Curtains() {
     const { width, height, rodHeight, rodLength } = CURTAINS
 
-    const opening = 0.4
+    const opening = 1.3
     const panelWidth = (width - opening) / 2
     const panelOffset = (panelWidth + opening) / 2
     const rodColor = '#79624B'
