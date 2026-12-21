@@ -19,9 +19,7 @@ import AirVent from './architecture/AirVent'
 import FloorVent from './architecture/FloorVent'
 import MainWindowDetails from './architecture/MainWindowDetails'
 
-import { useLayoutEffect } from 'react'
-import { useTexture } from '@react-three/drei'
-import { RepeatWrapping, SRGBColorSpace } from 'three'
+import useTiledTexture from '../useTiledTexture'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
@@ -30,16 +28,11 @@ export default function Room() {
   const leftWall = useRef<Group>(null)
   const rightWall = useRef<Group>(null)
 
-  const carpetTexture = useTexture('/textures/carpet.jpg')
-
-  useLayoutEffect(() => {
-    carpetTexture.wrapS = RepeatWrapping
-    carpetTexture.wrapT = RepeatWrapping
-    carpetTexture.repeat.set(width * 1.5, depth * 1.5)
-    carpetTexture.colorSpace = SRGBColorSpace
-    carpetTexture.anisotropy = 8
-    carpetTexture.needsUpdate = true
-  }, [carpetTexture, width, depth])
+  const carpetTexture = useTiledTexture(
+    '/textures/carpet.jpg',
+    width * 2,
+    depth * 2
+  )
 
   const doorHalfWidth = DOOR.width / 2 + DOOR.trimWidth
 
