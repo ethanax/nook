@@ -17,6 +17,7 @@ import LightSwitch from './architecture/LightSwitch'
 import Outlet from './architecture/Outlet'
 import AirVent from './architecture/AirVent'
 import FloorVent from './architecture/FloorVent'
+import MainWindowDetails from './architecture/MainWindowDetails'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
@@ -93,6 +94,8 @@ export default function Room() {
             width={BACK_WINDOW.width}
             height={BACK_WINDOW.height}
           />
+
+          <MainWindowDetails />
         </group>
 
         {/* Curtains */}
