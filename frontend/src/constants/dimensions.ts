@@ -91,3 +91,13 @@ export const DOOR = {
   entranceX: 1.55,
   closetX: -1.45,
 }
+
+export const MONITOR = {
+  width: 0.55,
+  height: 0.33,
+  depth: 0.035,
+  standHeight: 0.12,
+  baseWidth: 0.22,
+  baseDepth: 0.16,
+  baseHeight: 0.018,
+}
