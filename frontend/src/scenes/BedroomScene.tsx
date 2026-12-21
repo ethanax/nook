@@ -11,6 +11,7 @@ import FloorMirror from '../components/furniture/FloorMirror'
 import Monitor from '../components/accessories/Monitor'
 import Keyboard from '../components/accessories/Keyboard'
 import Mouse from '../components/accessories/Mouse'
+import PhotoBooth from '../components/accessories/PhotoBooth'
 import Laptop from '../components/accessories/Laptop'
 
 import {
@@ -71,6 +72,9 @@ export default function BedroomScene() {
               rotation={[0, MathUtils.degToRad(12), 0]}
             >
               <Laptop />
+            </group>
+            <group position={[-0.54, 0, -0.155]} rotation={[0, MathUtils.degToRad(7), 0]}>
+              <PhotoBooth />
             </group>
           </group>
         </group>
