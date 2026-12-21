@@ -348,6 +348,23 @@ export default function BunkBed() {
                 </RoundedBox>
             ))}
 
+            {/* Upper rear guardrails */}
+            {[railPositions[0], height - railHeight / 2].map((y) => (
+                <RoundedBox
+                    key={y}
+                    args={[railLength, railHeight, railThickness]}
+                    position={[bedCenterX, y, rearPostZ]}
+                    radius={0.008}
+                    smoothness={2}
+                    bevelSegments={2}
+                >
+                    <meshStandardMaterial
+                        color={woodColor}
+                        roughness={0.55}
+                    />
+                </RoundedBox>
+            ))}
+
             {/* Horizontal boards between the end posts and sloping supports */}
             {endRails.map(({ x, startZ, levels }) => (
                 <group key={x} position={[x, 0, 0]}>
