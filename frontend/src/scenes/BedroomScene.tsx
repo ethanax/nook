@@ -9,6 +9,7 @@ import Ottoman from '../components/furniture/Ottoman'
 import DigitalPiano from '../components/furniture/DigitalPiano'
 import FloorMirror from '../components/furniture/FloorMirror'
 import Monitor from '../components/accessories/Monitor'
+import Keyboard from '../components/accessories/Keyboard'
 import Laptop from '../components/accessories/Laptop'
 
 import {
@@ -57,6 +58,9 @@ export default function BedroomScene() {
           <group position={[0, DESK.height, 0]}>
             <group position={[0, 0, -0.18]}>
               <Monitor />
+            </group>
+            <group position={[0, 0, 0.12]}>
+              <Keyboard />
             </group>
             <group
               position={[-0.47, 0, 0.08]}

@@ -103,7 +103,11 @@ export const MONITOR = {
 }
 
 export const MONITOR_KEYBOARD = {
-
+  pitch: 0.01905,
+  gap: 0.002,
+  bezel: 0.006,
+  caseHeight: 0.014,
+  keyHeight: 0.009,
 }
 
 export const LAPTOP = {
