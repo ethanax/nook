@@ -2,21 +2,41 @@ import {
   ROOM,
   DESK_WINDOW,
   BACK_WINDOW,
+  BASEBOARD,
+  DOOR,
 } from '../constants/dimensions'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import type { Mesh, Group } from 'three'
+import type { Group } from 'three'
 import Door from './Door'
 import WindowFrame from './architecture/WindowFrame'
 import Blinds from './architecture/Blinds'
 import Curtains from './architecture/Curtains'
+import Baseboard from './architecture/Baseboard'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
   const backWall = useRef<Group>(null)
   const frontWall = useRef<Group>(null)
   const leftWall = useRef<Group>(null)
-  const rightWall = useRef<Mesh>(null)
+  const rightWall = useRef<Group>(null)
+
+  const doorHalfWidth = DOOR.width / 2 + DOOR.trimWidth
+
+  const frontBaseboards = [
+    {
+      start: -width / 2,
+      end: DOOR.closetX - doorHalfWidth,
+    },
+    {
+      start: DOOR.closetX + doorHalfWidth,
+      end: DOOR.entranceX - doorHalfWidth,
+    },
+    {
+      start: DOOR.entranceX + doorHalfWidth,
+      end: width / 2,
+    },
+  ]
 
   useFrame(({ camera }) => {
     const { x, z } = camera.position
@@ -56,6 +76,9 @@ export default function Room() {
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>
 
+        {/* Baseboard */}
+        <Baseboard length={width} />
+
         {/* Back window */}
         <group
           position={[BACK_WINDOW.offset, BACK_WINDOW.bottom, 0]}
@@ -83,11 +106,22 @@ export default function Room() {
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>
 
+        {/* Front wall baseboards */}
+        {frontBaseboards.map(({ start, end }) => (
+          <group
+            key={start}
+            position={[(start + end) / 2, 0, 0]}
+            rotation={[0, Math.PI, 0]}
+          >
+            <Baseboard length={end - start} />
+          </group>
+        ))}
+
         {/* Bedroom entrance */}
-        <Door position={[1.55, 0, -0.025]} />
+        <Door position={[DOOR.entranceX, 0, -0.025]} />
 
         {/* Closet entrance */}
-        <Door position={[-1.45, 0, -0.025]} />
+        <Door position={[DOOR.closetX, 0, -0.025]} />
       </group>
 
       {/* Left wall */}
@@ -99,6 +133,11 @@ export default function Room() {
           <boxGeometry args={[thickness, height, depth]} />
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>
+
+        {/* Baseboard */}
+        <group rotation={[0, Math.PI / 2, 0]}>
+          <Baseboard length={depth - BASEBOARD.depth * 2} />
+        </group>
 
         {/* Desk window */}
         <group
@@ -118,13 +157,21 @@ export default function Room() {
       </group>
 
       {/* Right wall */}
-      <mesh
+      <group
         ref={rightWall}
-        position={[(width + thickness) / 2, height / 2, 0]}
+        position={[width / 2, 0, 0]}
       >
-        <boxGeometry args={[thickness, height, depth]} />
-        <meshStandardMaterial color="#E8D6BF" />
-      </mesh>
+        {/* Wall */}
+        <mesh position={[thickness / 2, height / 2, 0]}>
+          <boxGeometry args={[thickness, height, depth]} />
+          <meshStandardMaterial color="#E8D6BF" />
+        </mesh>
+
+        {/* Baseboard */}
+        <group rotation={[0, -Math.PI / 2, 0]}>
+          <Baseboard length={depth - BASEBOARD.depth * 2} />
+        </group>
+      </group>
     </group>
   )
 }

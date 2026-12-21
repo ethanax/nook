@@ -75,3 +75,19 @@ export const CURTAINS = {
   rodHeight: 2.5,
   rodLength: 2.95,
 }
+
+export const BASEBOARD = {
+  height: 0.12,
+  depth: 0.018,
+  color: '#F5F1E8',
+}
+
+export const DOOR = {
+  width: 0.85,
+  height: 2.05,
+  thickness: 0.04,
+  trimWidth: 0.075,
+  trimDepth: 0.055,
+  entranceX: 1.55,
+  closetX: -1.45,
+}
