@@ -101,3 +101,13 @@ export const MONITOR = {
   baseDepth: 0.16,
   baseHeight: 0.018,
 }
+
+export const MONITOR_KEYBOARD = {
+
+}
+
+export const LAPTOP = {
+  width: 0.3041,
+  height: 0.0113,
+  depth: 0.215,
+}
