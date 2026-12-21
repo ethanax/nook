@@ -58,8 +58,8 @@ export const MIRROR = {
 export const DESK_WINDOW = {
   width: 1.05,
   height: 1.4,
-  bottom: 0.82,
-  offset: 1.05,
+  bottom: 0.94,
+  offset: 1.5,
 }
 
 export const BACK_WINDOW = {
