@@ -35,16 +35,29 @@ export default function BedStairs({
 
     return (
         <group>
+            {/* Full-height rear panel, confined to the staircase */}
+            <RoundedBox
+                args={[width, panelHeight, sideThickness]}
+                position={[0, panelHeight / 2, (sideThickness - depth) / 2]}
+                radius={0.005}
+                smoothness={2}
+                bevelSegments={2}
+            >
+                <meshStandardMaterial color={woodColor} roughness={0.55} />
+            </RoundedBox>
+
             {/* Outer stair wall rises in two sections, with a cap on each. */}
             <group position={[(width - sideThickness) / 2, 0, 0]}>
                 {sections.map(({ z, top, rows }) => {
+                    const inset = z < 0 ? sideThickness : 0
+                    const sectionDepth = depth / 2 - inset
                     const boardHeight = (top - capHeight) / rows
                     return (
-                        <group key={z} position={[0, 0, z]}>
+                        <group key={z} position={[0, 0, z + inset / 2]}>
                             {Array.from({ length: rows }, (_, row) => (
                                 <RoundedBox
                                     key={row}
-                                    args={[sideThickness, boardHeight, depth / 2]}
+                                    args={[sideThickness, boardHeight, sectionDepth]}
                                     position={[0, (row + 0.5) * boardHeight, 0]}
                                     radius={0.005}
                                     smoothness={2}
@@ -54,7 +67,7 @@ export default function BedStairs({
                                 </RoundedBox>
                             ))}
                             <RoundedBox
-                                args={[sideThickness + 0.012, capHeight, depth / 2]}
+                                args={[sideThickness + 0.012, capHeight, sectionDepth]}
                                 position={[-0.006, top - capHeight / 2, 0]}
                                 radius={0.007}
                                 smoothness={2}
@@ -71,6 +84,8 @@ export default function BedStairs({
                 const blockHeight = stepHeight * (index + 1)
                 const bodyHeight = blockHeight - treadThickness
 
+                // Shorten only the rear step, keeping its drawer face in place.
+                const inset = index === stepCount - 1 ? sideThickness : 0
                 const z =
                     depth / 2 - stepDepth * (index + 0.5)
 
@@ -78,8 +93,8 @@ export default function BedStairs({
                     <group key={index} position={[-sideThickness / 2, 0, z]}>
                         {/* Stair body */}
                         <RoundedBox
-                            args={[stairWidth, bodyHeight, stepDepth]}
-                            position={[0, bodyHeight / 2, 0]}
+                            args={[stairWidth, bodyHeight, stepDepth - inset]}
+                            position={[0, bodyHeight / 2, inset / 2]}
                             radius={0.008}
                             smoothness={2}
                             bevelSegments={2}
@@ -91,8 +106,8 @@ export default function BedStairs({
                         </RoundedBox>
                         {/* Tread overhang above the drawer */}
                         <RoundedBox
-                            args={[stairWidth, treadThickness, stepDepth + 0.028]}
-                            position={[0, blockHeight - treadThickness / 2, 0.014]}
+                            args={[stairWidth, treadThickness, stepDepth - inset + 0.028]}
+                            position={[0, blockHeight - treadThickness / 2, 0.014 + inset / 2]}
                             radius={0.007}
                             smoothness={2}
                             bevelSegments={2}

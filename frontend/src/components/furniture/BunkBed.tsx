@@ -399,17 +399,6 @@ export default function BunkBed() {
                 <meshStandardMaterial color={woodColor} roughness={0.55} />
             </RoundedBox>
 
-            {/* Full-length wall-side panel */}
-            <RoundedBox
-                args={[railLength, height - upperFrameHeight, railThickness]}
-                position={[bedCenterX, (height + upperFrameHeight) / 2, rearPostZ]}
-                radius={0.008}
-                smoothness={2}
-                bevelSegments={2}
-            >
-                <meshStandardMaterial color={woodColor} roughness={0.55} />
-            </RoundedBox>
-
             {/* Upper headboard */}
             <RoundedBox
                 args={[
