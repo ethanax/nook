@@ -19,12 +19,27 @@ import AirVent from './architecture/AirVent'
 import FloorVent from './architecture/FloorVent'
 import MainWindowDetails from './architecture/MainWindowDetails'
 
+import { useLayoutEffect } from 'react'
+import { useTexture } from '@react-three/drei'
+import { RepeatWrapping, SRGBColorSpace } from 'three'
+
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
   const backWall = useRef<Group>(null)
   const frontWall = useRef<Group>(null)
   const leftWall = useRef<Group>(null)
   const rightWall = useRef<Group>(null)
+
+  const carpetTexture = useTexture('/textures/carpet.jpg')
+
+  useLayoutEffect(() => {
+    carpetTexture.wrapS = RepeatWrapping
+    carpetTexture.wrapT = RepeatWrapping
+    carpetTexture.repeat.set(width * 1.5, depth * 1.5)
+    carpetTexture.colorSpace = SRGBColorSpace
+    carpetTexture.anisotropy = 8
+    carpetTexture.needsUpdate = true
+  }, [carpetTexture, width, depth])
 
   const doorHalfWidth = DOOR.width / 2 + DOOR.trimWidth
 
@@ -70,7 +85,13 @@ export default function Room() {
       {/* Floor */}
       <mesh position={[0, -thickness / 2, 0]}>
         <boxGeometry args={[width, thickness, depth]} />
-        <meshStandardMaterial color="#D8C5AA" />
+        <meshStandardMaterial
+
+          map={carpetTexture}
+          roughness={1}
+          metalness={0}
+
+        />
       </mesh>
 
       {/* Back wall */}
