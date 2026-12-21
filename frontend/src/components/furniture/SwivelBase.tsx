@@ -15,6 +15,8 @@ export default function SwivelBase({
         <group>
             {/* Circular wooden ring */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[0, ringThickness, 0]}
                 rotation={[Math.PI / 2, 0, 0]}
             >
@@ -35,6 +37,8 @@ export default function SwivelBase({
             {/* Wooden cross supports */}
             {[0, Math.PI / 2].map((angle) => (
                 <mesh
+                    castShadow
+                    receiveShadow
                     key={angle}
                     position={[0, ringThickness, 0]}
                     rotation={[0, angle, 0]}
@@ -55,6 +59,8 @@ export default function SwivelBase({
 
             {/* Central support */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[
                     0,
                     (height + ringThickness) / 2,

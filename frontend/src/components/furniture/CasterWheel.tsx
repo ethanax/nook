@@ -17,6 +17,8 @@ export default function CasterWheel({ height }: CasterWheelProps) {
             {/* Rubber wheels */}
             {[-wheelOffset, wheelOffset].map((x) => (
                 <mesh
+                    castShadow
+                    receiveShadow
                     key={x}
                     position={[x, wheelRadius, 0]}
                     rotation={[0, 0, Math.PI / 2]}
@@ -33,6 +35,8 @@ export default function CasterWheel({ height }: CasterWheelProps) {
 
             {/* Mounting bracket */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[0, wheelRadius + bracketHeight / 2, 0]}
             >
                 <boxGeometry
@@ -47,6 +51,8 @@ export default function CasterWheel({ height }: CasterWheelProps) {
 
             {/* Wheel axle */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[0, wheelRadius, 0]}
                 rotation={[0, 0, Math.PI / 2]}
             >

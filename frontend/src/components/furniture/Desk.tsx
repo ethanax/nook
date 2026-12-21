@@ -51,6 +51,8 @@ export default function Desk() {
         radius={0.015}
         smoothness={3}
         bevelSegments={3}
+        castShadow
+        receiveShadow
       >
         <meshStandardMaterial
           color="#A56338"
@@ -69,6 +71,8 @@ export default function Desk() {
             radius={0.008}
             smoothness={2}
             bevelSegments={2}
+            castShadow
+            receiveShadow
           >
             <meshStandardMaterial
               color="#8B512D"

@@ -2,12 +2,16 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { MathUtils } from 'three'
 import BedroomScene from './scenes/BedroomScene'
+import Lighting from './components/Lighting'
 
 export default function App() {
   return (
-    <Canvas camera={{ position: [7, 7, 9], fov: 42 }} frameloop="demand">
-      <ambientLight intensity={1.2} />
-      <directionalLight position={[-2, 5, 3]} intensity={2.5} />
+    <Canvas
+      shadows="percentage"
+      camera={{ position: [7, 7, 9], fov: 42 }}
+      frameloop="demand"
+    >
+      <Lighting />
 
       <BedroomScene />
 

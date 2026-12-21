@@ -48,6 +48,8 @@ export default function DigitalPiano() {
         <group>
             {/* Keyboard housing */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[width, housingHeight, depth]}
                 position={[
                     0,
@@ -67,6 +69,8 @@ export default function DigitalPiano() {
 
             {/* Lower plastic casing */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[
                     width - 0.025,
                     0.035,
@@ -105,6 +109,8 @@ export default function DigitalPiano() {
             {/* Speakers */}
             {[-speakerOffset, speakerOffset].map((x) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={x}
                     args={[
                         speakerWidth,
@@ -129,6 +135,8 @@ export default function DigitalPiano() {
 
             {/* Control panel */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[
                     keysWidth,
                     panelHeight,
@@ -152,6 +160,8 @@ export default function DigitalPiano() {
 
             {/* LCD display border */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[0.16, 0.012, 0.085]}
                 position={[
                     0,
@@ -199,6 +209,8 @@ export default function DigitalPiano() {
                         >
                             {[-0.022, 0.022].map((z) => (
                                 <RoundedBox
+                                    castShadow
+                                    receiveShadow
                                     key={z}
                                     args={[0.026, 0.012, 0.025]}
                                     position={[0, 0.006, z]}

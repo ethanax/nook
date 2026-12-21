@@ -76,7 +76,10 @@ export default function Room() {
   return (
     <group>
       {/* Floor */}
-      <mesh position={[0, -thickness / 2, 0]}>
+      <mesh 
+        position={[0, -thickness / 2, 0]}
+        receiveShadow
+      >
         <boxGeometry args={[width, thickness, depth]} />
         <meshStandardMaterial
 
@@ -92,7 +95,10 @@ export default function Room() {
         ref={backWall}
         position={[0, 0, -depth / 2]}
       >
-        <mesh position={[0, height / 2, -thickness / 2]}>
+        <mesh 
+          position={[0, height / 2, -thickness / 2]}
+          receiveShadow
+        >
           <boxGeometry args={[width, height, thickness]} />
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>
@@ -124,7 +130,10 @@ export default function Room() {
         position={[0, 0, depth / 2]}
       >
         {/* Wall */}
-        <mesh position={[0, height / 2, thickness / 2]}>
+        <mesh 
+          position={[0, height / 2, thickness / 2]}
+          receiveShadow
+        >
           <boxGeometry args={[width, height, thickness]} />
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>
@@ -192,7 +201,10 @@ export default function Room() {
         ref={leftWall}
         position={[-width / 2, 0, 0]}
       >
-        <mesh position={[-thickness / 2, height / 2, 0]}>
+        <mesh 
+          position={[-thickness / 2, height / 2, 0]}
+          receiveShadow
+        >
           <boxGeometry args={[thickness, height, depth]} />
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>
@@ -233,7 +245,10 @@ export default function Room() {
         position={[width / 2, 0, 0]}
       >
         {/* Wall */}
-        <mesh position={[thickness / 2, height / 2, 0]}>
+        <mesh 
+          position={[thickness / 2, height / 2, 0]}
+          receiveShadow
+        >
           <boxGeometry args={[thickness, height, depth]} />
           <meshStandardMaterial color="#E8D6BF" />
         </mesh>

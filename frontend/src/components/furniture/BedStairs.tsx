@@ -37,6 +37,8 @@ export default function BedStairs({
         <group>
             {/* Full-height rear panel, confined to the staircase */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[width, panelHeight, sideThickness]}
                 position={[0, panelHeight / 2, (sideThickness - depth) / 2]}
                 radius={0.005}
@@ -56,6 +58,8 @@ export default function BedStairs({
                         <group key={z} position={[0, 0, z + inset / 2]}>
                             {Array.from({ length: rows }, (_, row) => (
                                 <RoundedBox
+                                    castShadow
+                                    receiveShadow
                                     key={row}
                                     args={[sideThickness, boardHeight, sectionDepth]}
                                     position={[0, (row + 0.5) * boardHeight, 0]}
@@ -67,6 +71,8 @@ export default function BedStairs({
                                 </RoundedBox>
                             ))}
                             <RoundedBox
+                                castShadow
+                                receiveShadow
                                 args={[sideThickness + 0.012, capHeight, sectionDepth]}
                                 position={[-0.006, top - capHeight / 2, 0]}
                                 radius={0.007}
@@ -93,6 +99,8 @@ export default function BedStairs({
                     <group key={index} position={[-sideThickness / 2, 0, z]}>
                         {/* Stair body */}
                         <RoundedBox
+                            castShadow
+                            receiveShadow
                             args={[stairWidth, bodyHeight, stepDepth - inset]}
                             position={[0, bodyHeight / 2, inset / 2]}
                             radius={0.008}
@@ -106,6 +114,8 @@ export default function BedStairs({
                         </RoundedBox>
                         {/* Tread overhang above the drawer */}
                         <RoundedBox
+                            castShadow
+                            receiveShadow
                             args={[stairWidth, treadThickness, stepDepth - inset + 0.028]}
                             position={[0, blockHeight - treadThickness / 2, 0.014 + inset / 2]}
                             radius={0.007}
@@ -116,6 +126,8 @@ export default function BedStairs({
                         </RoundedBox>
                         {/* Stair drawer front */}
                         <RoundedBox
+                            castShadow
+                            receiveShadow
                             args={[stairWidth - 0.04, stepHeight - treadThickness - 0.04, 0.018]}
                             position={[
                                 0,
@@ -134,6 +146,8 @@ export default function BedStairs({
 
                         {/* Recessed handle detail */}
                         <RoundedBox
+                            castShadow
+                            receiveShadow
                             args={[0.14, 0.035, 0.006]}
                             position={[
                                 0,

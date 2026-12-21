@@ -35,6 +35,8 @@ export default function PianoStand({
             {/* Crossing metal supports */}
             {[-1, 1].map((direction) => (
                 <mesh
+                    castShadow
+                    receiveShadow
                     key={direction}
                     position={[
                         0,
@@ -69,7 +71,7 @@ export default function PianoStand({
                     key={x}
                     position={[x, footRadius, 0]}
                 >
-                    <mesh rotation={[Math.PI / 2, 0, 0]}>
+                    <mesh castShadow receiveShadow rotation={[Math.PI / 2, 0, 0]}>
                         <cylinderGeometry
                             args={[
                                 footRadius,
@@ -88,6 +90,8 @@ export default function PianoStand({
                     {/* Rubber end caps */}
                     {[-1, 1].map((direction) => (
                         <mesh
+                            castShadow
+                            receiveShadow
                             key={direction}
                             position={[
                                 0,
@@ -111,6 +115,8 @@ export default function PianoStand({
             {/* Upper keyboard supports */}
             {[-standWidth / 2, standWidth / 2].map((x) => (
                 <mesh
+                    castShadow
+                    receiveShadow
                     key={x}
                     position={[
                         x,
@@ -137,6 +143,8 @@ export default function PianoStand({
 
             {/* Central pivot */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[0, height / 2, 0]}
                 rotation={[Math.PI / 2, 0, 0]}
             >
@@ -151,6 +159,8 @@ export default function PianoStand({
 
             {/* Pivot bolt */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[0, height / 2, 0.043]}
                 rotation={[Math.PI / 2, 0, 0]}
             >

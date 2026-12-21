@@ -15,6 +15,8 @@ export default function FloorMirror() {
             {/* Vertical frame panels */}
             {[-1, 1].map((side) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={side}
                     args={[frameThickness, height, depth]}
                     position={[
@@ -35,6 +37,8 @@ export default function FloorMirror() {
             {/* Horizontal frame panels */}
             {[frameThickness / 2, height - frameThickness / 2].map((y) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={y}
                     args={[
                         width - frameThickness * 2,
@@ -54,6 +58,8 @@ export default function FloorMirror() {
 
             {/* Mirror glass */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[
                     0,
                     height / 2,
@@ -75,7 +81,7 @@ export default function FloorMirror() {
             </mesh>
 
             {/* Backing panel */}
-            <mesh position={[0, height / 2, -depth / 2 + 0.005]}>
+            <mesh castShadow receiveShadow position={[0, height / 2, -depth / 2 + 0.005]}>
                 <boxGeometry
                     args={[
                         width - frameThickness * 2,

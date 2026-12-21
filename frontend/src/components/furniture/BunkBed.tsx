@@ -121,6 +121,8 @@ export default function BunkBed() {
         <group>
             {/* Lower wooden platform */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[bedLength, frameThickness, lowerWidth]}
                 position={[
                     bedCenterX,
@@ -139,6 +141,8 @@ export default function BunkBed() {
 
             {/* Upper wooden platform */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[bedLength, frameThickness, upperWidth]}
                 position={[
                     bedCenterX,
@@ -158,6 +162,8 @@ export default function BunkBed() {
             {/* Rear support posts */}
             {postPositions.map((x) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={x}
                     args={[postThickness, height, postThickness]}
                     position={[x, height / 2, rearPostZ]}
@@ -175,6 +181,8 @@ export default function BunkBed() {
             {/* Lower front posts */}
             {postPositions.map((x) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={x}
                     args={[
                         postThickness,
@@ -200,6 +208,8 @@ export default function BunkBed() {
             {/* Angled front supports */}
             {postPositions.map((x) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={x}
                     args={[
                         postThickness,
@@ -226,6 +236,8 @@ export default function BunkBed() {
             {/* Upper front posts */}
             {postPositions.map((x) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={x}
                     args={[
                         postThickness,
@@ -251,6 +263,8 @@ export default function BunkBed() {
             {/* Mattresses */}
             {mattresses.map((mattress) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={mattress.id}
                     args={[
                         mattressLength,
@@ -276,6 +290,8 @@ export default function BunkBed() {
             {/* Pillows */}
             {mattresses.map((mattress) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={mattress.id}
                     args={[
                         pillowLength,
@@ -303,6 +319,8 @@ export default function BunkBed() {
             {/* Blankets */}
             {mattresses.map((mattress) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={mattress.id}
                     args={[
                         blanketLength,
@@ -334,6 +352,8 @@ export default function BunkBed() {
             {/* Upper front guardrails */}
             {railPositions.map((y) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={y}
                     args={[railLength, railHeight, railThickness]}
                     position={[bedCenterX, y, upperFrontZ]}
@@ -351,6 +371,8 @@ export default function BunkBed() {
             {/* Upper rear guardrails */}
             {[railPositions[0], height - railHeight / 2].map((y) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={y}
                     args={[railLength, railHeight, railThickness]}
                     position={[bedCenterX, y, rearPostZ]}
@@ -373,6 +395,8 @@ export default function BunkBed() {
                         const endZ = lowerFrontZ - rise * supportRun / supportRise
                         return (
                             <RoundedBox
+                                castShadow
+                                receiveShadow
                                 key={y}
                                 args={[railThickness, railHeight, endZ - startZ]}
                                 position={[0, y, (startZ + endZ) / 2]}
@@ -390,6 +414,8 @@ export default function BunkBed() {
             {/* Stair-side rails span the entire upper bunk to the wall-side post. */}
             {railPositions.map((y) => (
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     key={y}
                     args={[railThickness, railHeight, upperWidth - 2 * postThickness]}
                     position={[bedCenterX + postOffset, y, upperCenterZ]}
@@ -403,6 +429,8 @@ export default function BunkBed() {
 
             {/* Landing upright below the upper platform */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[postThickness, supportRise - frameThickness, postThickness]}
                 position={[
                     bedCenterX + postOffset,
@@ -418,6 +446,8 @@ export default function BunkBed() {
 
             {/* Upper headboard */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[
                     postThickness,
                     height - upperFrameHeight,
@@ -458,6 +488,8 @@ export default function BunkBed() {
 
             {/* Under-bed storage body */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[
                     storageLength,
                     storageHeight,
@@ -489,6 +521,8 @@ export default function BunkBed() {
                     ]}
                 >
                     <RoundedBox
+                        castShadow
+                        receiveShadow
                         args={[
                             storageDrawerWidth,
                             storageHeight - 0.02,
@@ -507,6 +541,8 @@ export default function BunkBed() {
 
                     {/* Drawer handle detail */}
                     <RoundedBox
+                        castShadow
+                        receiveShadow
                         args={[0.16, 0.035, 0.006]}
                         position={[0, 0.02, 0.028]}
                         radius={0.003}

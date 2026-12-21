@@ -32,6 +32,8 @@ export default function Ottoman() {
             >
                 {/* Cushion foundation */}
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     args={[width - 0.02, 0.08, depth - 0.02]}
                     position={[0, -0.035, 0]}
                     radius={0.035}
@@ -46,6 +48,8 @@ export default function Ottoman() {
 
                 {/* Footrest cushion */}
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     args={[width, cushionThickness, depth]}
                     radius={0.065}
                     smoothness={5}

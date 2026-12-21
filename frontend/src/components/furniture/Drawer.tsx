@@ -29,6 +29,8 @@ export default function Drawer({
         radius={0.005}
         smoothness={2}
         bevelSegments={2}
+        castShadow
+        receiveShadow
       >
         <meshStandardMaterial
           color="#A96539"
@@ -44,6 +46,8 @@ export default function Drawer({
         radius={0.008}
         smoothness={3}
         bevelSegments={3}
+        castShadow
+        receiveShadow
       >
         <meshStandardMaterial
           color="#C1844E"

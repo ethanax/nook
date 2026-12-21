@@ -25,6 +25,8 @@ export default function Bookshelf() {
         radius={0.005}
         smoothness={2}
         bevelSegments={2}
+        castShadow
+        receiveShadow
       >
         <meshStandardMaterial
           color="#D5A66D"
@@ -41,6 +43,8 @@ export default function Bookshelf() {
           radius={0.004}
           smoothness={2}
           bevelSegments={2}
+          castShadow
+          receiveShadow
         >
           <meshStandardMaterial
             color="#D5A66D"
@@ -58,6 +62,8 @@ export default function Bookshelf() {
           radius={0.003}
           smoothness={2}
           bevelSegments={2}
+          castShadow
+          receiveShadow
         >
           <meshStandardMaterial
             color="#D5A66D"

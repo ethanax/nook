@@ -58,6 +58,8 @@ export default function LoungeChair() {
 
             {/* Seat foundation */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[
                     seatWidth + 0.04,
                     0.09,
@@ -80,6 +82,8 @@ export default function LoungeChair() {
 
             {/* Seat cushion */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[
                     seatWidth,
                     seatThickness,
@@ -107,6 +111,8 @@ export default function LoungeChair() {
             >
                 {/* Backrest foundation */}
                 <RoundedBox
+                    castShadow
+                    receiveShadow
                     args={[
                         backrestWidth,
                         backrestHeight,
@@ -130,6 +136,8 @@ export default function LoungeChair() {
                 {/* Individual padded sections */}
                 {cushionPositions.map((y) => (
                     <RoundedBox
+                        castShadow
+                        receiveShadow
                         key={y}
                         args={[
                             backrestWidth - 0.035,
@@ -161,6 +169,8 @@ export default function LoungeChair() {
                 >
                     {/* Upholstered side support */}
                     <RoundedBox
+                        castShadow
+                        receiveShadow
                         args={[
                             armWidth,
                             armHeight,
@@ -183,6 +193,8 @@ export default function LoungeChair() {
 
                     {/* Upper arm cushion */}
                     <RoundedBox
+                        castShadow
+                        receiveShadow
                         args={[
                             armWidth + 0.025,
                             0.13,

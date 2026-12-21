@@ -48,6 +48,8 @@ export default function OfficeChair() {
         <group>
             {/* Seat cushion */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[seatWidth, seatThickness, seatDepth]}
                 position={[0, seatHeight - seatThickness / 2, 0]}
                 radius={0.04}
@@ -62,6 +64,8 @@ export default function OfficeChair() {
 
             {/* Seat mounting plate */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[plateWidth, plateThickness, plateDepth]}
                 position={[
                     0,
@@ -81,6 +85,8 @@ export default function OfficeChair() {
 
             {/* Backrest */}
             <RoundedBox
+                castShadow
+                receiveShadow
                 args={[backrestWidth, backrestHeight, backrestThickness]}
                 position={[
                     0,
@@ -99,7 +105,7 @@ export default function OfficeChair() {
             </RoundedBox>
 
             {/* Lower support cylinder */}
-            <mesh position={[0, baseHeight + lowerCylinderHeight / 2, 0]}>
+            <mesh castShadow receiveShadow position={[0, baseHeight + lowerCylinderHeight / 2, 0]}>
                 <cylinderGeometry
                     args={[
                         lowerCylinderRadius,
@@ -117,6 +123,8 @@ export default function OfficeChair() {
 
             {/* Upper support piston */}
             <mesh
+                castShadow
+                receiveShadow
                 position={[
                     0,
                     baseHeight + lowerCylinderHeight + upperCylinderHeight / 2,
@@ -139,7 +147,7 @@ export default function OfficeChair() {
             </mesh>
 
             {/* Central base hub */}
-            <mesh position={[0, baseCenterY, 0]}>
+            <mesh castShadow receiveShadow position={[0, baseCenterY, 0]}>
                 <cylinderGeometry
                     args={[hubRadius, hubRadius, hubHeight, 32]}
                 />
@@ -157,6 +165,8 @@ export default function OfficeChair() {
                     rotation={[0, angle, 0]}
                 >
                     <RoundedBox
+                        castShadow
+                        receiveShadow
                         args={[legWidth, legThickness, legLength]}
                         position={[0, baseCenterY, legLength / 2]}
                         radius={0.012}
