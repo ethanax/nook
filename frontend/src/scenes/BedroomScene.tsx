@@ -10,6 +10,7 @@ import DigitalPiano from '../components/furniture/DigitalPiano'
 import FloorMirror from '../components/furniture/FloorMirror'
 import Monitor from '../components/accessories/Monitor'
 import Keyboard from '../components/accessories/Keyboard'
+import Mouse from '../components/accessories/Mouse'
 import Laptop from '../components/accessories/Laptop'
 
 import {
@@ -61,6 +62,9 @@ export default function BedroomScene() {
             </group>
             <group position={[0, 0, 0.12]}>
               <Keyboard />
+            </group>
+            <group position={[0.27, 0, 0.12]}>
+              <Mouse />
             </group>
             <group
               position={[-0.47, 0, 0.08]}
