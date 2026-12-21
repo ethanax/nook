@@ -8,6 +8,7 @@ import LoungeChair from '../components/furniture/LoungeChair'
 import Ottoman from '../components/furniture/Ottoman'
 import DigitalPiano from '../components/furniture/DigitalPiano'
 import FloorMirror from '../components/furniture/FloorMirror'
+import Monitor from '../components/accessories/Monitor'
 
 import {
   ROOM,
@@ -50,6 +51,13 @@ export default function BedroomScene() {
         {/* Desk */}
         <group position={[0, 0, DESK.depth / 2]}>
           <Desk />
+
+          {/* Desktop accessories */}
+          <group position={[0, DESK.height, 0]}>
+            <group position={[0, 0, -0.18]}>
+              <Monitor />
+            </group>
+          </group>
         </group>
 
         {/* Bookshelf */}
