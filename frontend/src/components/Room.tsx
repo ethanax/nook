@@ -13,6 +13,9 @@ import WindowFrame from './architecture/WindowFrame'
 import Blinds from './architecture/Blinds'
 import Curtains from './architecture/Curtains'
 import Baseboard from './architecture/Baseboard'
+import LightSwitch from './architecture/LightSwitch'
+import Outlet from './architecture/Outlet'
+import AirVent from './architecture/AirVent'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
@@ -37,6 +40,8 @@ export default function Room() {
       end: width / 2,
     },
   ]
+
+  const outletHeight = 0.3
 
   useFrame(({ camera }) => {
     const { x, z } = camera.position
@@ -122,6 +127,46 @@ export default function Room() {
 
         {/* Closet entrance */}
         <Door position={[DOOR.closetX, 0, -0.025]} />
+
+        {/* Bedroom light switch */}
+        <group
+          position={[
+            DOOR.entranceX - doorHalfWidth - 0.15,
+            1.15,
+            0,
+          ]}
+          rotation={[0, Math.PI, 0]}
+        >
+          <LightSwitch />
+        </group>
+
+        {/* Closet light switch */}
+        <group
+          position={[
+            DOOR.closetX + doorHalfWidth + 0.15,
+            1.15,
+            0,
+          ]}
+          rotation={[0, Math.PI, 0]}
+        >
+          <LightSwitch />
+        </group>
+
+        {/* Piano outlet */}
+        <group
+          position={[0.35, outletHeight, 0]}
+          rotation={[0, Math.PI, 0]}
+        >
+          <Outlet />
+        </group>
+
+        {/* Air vent */}
+        <group
+          position={[0.15, height - 0.32, 0]}
+          rotation={[0, Math.PI, 0]}
+        >
+          <AirVent />
+        </group>
       </group>
 
       {/* Left wall */}
@@ -154,6 +199,14 @@ export default function Room() {
             height={DESK_WINDOW.height}
           />
         </group>
+
+        {/* Desk outlet */}
+        <group
+          position={[0, outletHeight, 0.73]}
+          rotation={[0, Math.PI / 2, 0]}
+        >
+          <Outlet />
+        </group>
       </group>
 
       {/* Right wall */}
@@ -170,6 +223,14 @@ export default function Room() {
         {/* Baseboard */}
         <group rotation={[0, -Math.PI / 2, 0]}>
           <Baseboard length={depth - BASEBOARD.depth * 2} />
+        </group>
+
+        {/* Mirror outlet */}
+        <group
+          position={[0, outletHeight, 1.65]}
+          rotation={[0, -Math.PI / 2, 0]}
+        >
+          <Outlet />
         </group>
       </group>
     </group>
