@@ -16,6 +16,7 @@ import Baseboard from './architecture/Baseboard'
 import LightSwitch from './architecture/LightSwitch'
 import Outlet from './architecture/Outlet'
 import AirVent from './architecture/AirVent'
+import FloorVent from './architecture/FloorVent'
 
 export default function Room() {
   const { width, depth, height, thickness } = ROOM
@@ -232,6 +233,14 @@ export default function Room() {
         >
           <Outlet />
         </group>
+      </group>
+
+      {/* Floor vent behind lounge chair */}
+      <group
+        position={[-width / 2 + 0.2, 0, -depth / 2 + 0.35]}
+        rotation={[0, Math.PI / 2, 0]}
+      >
+        <FloorVent />
       </group>
     </group>
   )

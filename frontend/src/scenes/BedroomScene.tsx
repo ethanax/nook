@@ -85,7 +85,7 @@ export default function BedroomScene() {
           0,
           -ROOM.depth / 2 +
           LOUNGE_CHAIR.depth / 2 +
-          0.17,
+          0.36,
         ]}
         rotation={[0, loungeAngle, 0]}
       >
